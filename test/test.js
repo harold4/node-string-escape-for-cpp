@@ -14,7 +14,7 @@ describe('#cppEscaper', function () {
         var result = escape(null);
         expect(result).to.equal(null);
     });
-    it('should return same as input (null)', function () {
+    it('should return same as input (undefined)', function () {
         var result = escape(undefined);
         expect(result).to.equal(undefined);
     });
@@ -54,12 +54,33 @@ describe('#cppEscaper', function () {
     it('should return escaped value (diacritics)', function () {
         var s = "Árvíztűrő tükörfúrógép";
         var result = escape(s);
-        expect(result).to.equal('\\xc3\\x81rv\\xc3\\xadzt\\xc5\\xb1r\\xc5\\x91 t\\xc3\\xbck\\xc3\\xb6rf\\xc3\\xbar\\xc3\\xb3g\\xc3\\xa9p');
+        expect(result).to.equal('\\303\\201rv\\303\\255zt\\305\\261r\\305\\221 t\\303\\274k\\303\\266rf\\303\\272r\\303\\263g\\303\\251p');
     });
     it('should return escaped value (binary)', function () {
         var s = "\x00\x09\n";
         var result = escape(s);
-        expect(result).to.equal('\\x00\\t\\n');
+        expect(result).to.equal('\\000\\t\\n');
+    });
+    it('should not merge an escape with a following hex digit', function () {
+        expect(escape('éa')).to.equal('\\303\\251a');
+        expect(escape('\x01f')).to.equal('\\001f');
+        expect(escape('\x007')).to.equal('\\0007');
+    });
+    it('should escape quotes, backslash, question mark and DEL', function () {
+        expect(escape('"\'\\?\x7f')).to.equal('\\"\\\'\\\\\\?\\177');
+    });
+    it('should use the given encoding', function () {
+        expect(escape('éa', {encoding: 'latin1'})).to.equal('\\351a');
+    });
+    it('should keep non-ASCII characters (escapeNonAscii: false)', function () {
+        expect(escape('é à "😀"\n', {escapeNonAscii: false})).to.equal('é à \\"😀\\"\\n');
+    });
+    it('should escape no-break space (escapeNonAscii: false)', function () {
+        expect(escape('a\xa0b', {escapeNonAscii: false})).to.equal('a\\302\\240b');
+    });
+    it('should ignore non-object options', function () {
+        expect(escape('a"', null)).to.equal('a\\"');
+        expect(escape('a"', 'dist/index.html')).to.equal('a\\"');
     });
 
 });
