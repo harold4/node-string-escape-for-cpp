@@ -48,3 +48,29 @@ C/C++ `\x` escape would also consume the hex digits that follow it.
 
   `npm test`
 
+## Releasing
+
+Releases are published by hand from a terminal. Requirements: PowerShell 7+, npm, git,
+and push access to the repository.
+
+1. Commit everything on `master`.
+2. Log in to npm if needed: `npm login` (check with `npm whoami`).
+3. Run the release script:
+
+       pwsh scripts/release.ps1
+
+4. Choose the version bump (`patch`, `minor` or `major`) and confirm.
+5. Complete the two-factor authentication when npm asks for it.
+
+The script runs the tests, bumps and commits the version, publishes to npm, then pushes
+`master` and the `v<version>` tag. If the version in `package.json` is not on npm yet, it is
+published without a bump. After a failure, fix the cause and run the script again: it
+continues the same release.
+
+Options:
+
+- `-Bump patch|minor|major`: do not ask for the version bump.
+- `-Yes`: do not ask for confirmation (npm still asks for 2FA). Needs `-Bump` when a bump is due.
+- `-DryRun`: only run the checks and tests, and print the plan. Needs `-Bump` when a bump is due.
+
+Example: `pwsh scripts/release.ps1 -Bump minor -DryRun`
