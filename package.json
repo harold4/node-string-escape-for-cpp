@@ -3,6 +3,9 @@
   "version": "0.0.1",
   "description": "Escape the string to use with c/c++",
   "main": "index.js",
+  "files": [
+    "index.js"
+  ],
   "scripts": {
     "test": "mocha --reporter spec"
   },
