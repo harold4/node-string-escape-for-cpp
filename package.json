@@ -1,6 +1,6 @@
 {
   "name": "@harold4/string-escape-for-cpp",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Escape the string to use with c/c++",
   "main": "index.js",
   "files": [
